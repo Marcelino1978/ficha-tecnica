@@ -1,7 +1,6 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Livewire\FichaWizard;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', FichaWizard::class);
