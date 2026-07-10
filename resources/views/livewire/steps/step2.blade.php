@@ -3,11 +3,11 @@
         <label class="label font-medium">Tipo de Nave</label>
         <select wire:model="tipo_nave" class="select select-bordered w-full">
             <option value="">Seleccione una opción</option>
-            <option value="pesquera">Pesquera</option>
-            <option value="carga">Carga</option>
-            <option value="pasajeros">Pasajeros</option>
+            <option value="barcaza">Barcaza</option>
+            <option value="lancha_motor">Lancha Motor</option>
+            <option value="motonave">Motonave</option>
             <option value="remolcador">Remolcador</option>
-            <option value="otra">Otra</option>
+            <option value="wellboat">Wellboat</option>
         </select>
     </div>
     <div>

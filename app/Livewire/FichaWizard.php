@@ -3,10 +3,12 @@
 namespace App\Livewire;
 
 use Livewire\Component;
+use Livewire\WithFileUploads;
 use Livewire\Attributes\Layout;
 
 class FichaWizard extends Component
 {
+    use WithFileUploads;
     #[Layout('components.layouts.app')]
     public $currentStep = 1;
 
@@ -55,6 +57,85 @@ class FichaWizard extends Component
     {
         unset($this->estanques_ensilaje[$index]);
         $this->estanques_ensilaje = array_values($this->estanques_ensilaje);
+    }
+
+    // Variables para el Paso 7
+    public $cantidad_wells, $vol_por_estanque, $vol_total_transporte;
+    public $sistema_oxigenacion = []; // Será un array para los checkboxes
+    public $sistema_recirculacion = '';
+    public $sistema_tratamiento = []; // Será un array para los checkboxes
+    public $capacidad_biomasa;
+
+    public $tipo_propulsion, $tipo_fuente_energia;
+    public $motores_combustion = []; // Para Diésel mecánico o Híbrido
+    public $motores_electricos = []; // Para Diésel eléctrico o Eléctrico 100%
+
+    // Funciones para motores de combustión
+    public function addMotorCombustion()
+    {
+        $this->motores_combustion[] = ['ralenti' => '', 'consumo_ralenti' => '', 'nav_rpm' => '', 'consumo_nav' => ''];
+    }
+    public function removeMotorCombustion($index)
+    {
+        unset($this->motores_combustion[$index]);
+        $this->motores_combustion = array_values($this->motores_combustion);
+    }
+
+    // Funciones para motores eléctricos
+    public function addMotorElectrico()
+    {
+        $this->motores_electricos[] = ['potencia_kw' => ''];
+    }
+    public function removeMotorElectrico($index)
+    {
+        unset($this->motores_electricos[$index]);
+        $this->motores_electricos = array_values($this->motores_electricos);
+    }
+
+    public $capacidad_bateria_kwh;
+
+    // Variables para Paso 10
+    public $estanques_combustible = [];
+    public $telemetria_combustible = ''; // 'si' o 'no'
+    public $proveedor_telemetria = '';
+    public $stock_seguridad = '';
+
+    // Funciones para estanques de combustible
+    public function addEstanqueCombustible()
+    {
+        $this->estanques_combustible[] = ['capacidad' => ''];
+    }
+    public function removeEstanqueCombustible($index)
+    {
+        unset($this->estanques_combustible[$index]);
+        $this->estanques_combustible = array_values($this->estanques_combustible);
+    }
+
+    // Variables para Paso 11
+    public $generadores = [];
+
+    // Funciones para generadores
+    public function addGenerador()
+    {
+        $this->generadores[] = ['consumo' => ''];
+    }
+    public function removeGenerador($index)
+    {
+        unset($this->generadores[$index]);
+        $this->generadores = array_values($this->generadores);
+    }
+
+    // Variables para el paso 12
+    public $fotografias = []; 
+
+    // Funciones para fotos
+    public function addFotografia() {
+        $this->fotografias[] = null; // Inicializamos vacío
+    }
+
+    public function removeFotografia($index) {
+        unset($this->fotografias[$index]);
+        $this->fotografias = array_values($this->fotografias);
     }
     public $steps = [
         1 => 'Información Inicial',
