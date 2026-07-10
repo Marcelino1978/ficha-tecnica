@@ -1,0 +1,33 @@
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div>
+        <label class="label font-medium">Tipo de Nave</label>
+        <select wire:model="tipo_nave" class="select select-bordered w-full">
+            <option value="">Seleccione una opción</option>
+            <option value="pesquera">Pesquera</option>
+            <option value="carga">Carga</option>
+            <option value="pasajeros">Pasajeros</option>
+            <option value="remolcador">Remolcador</option>
+            <option value="otra">Otra</option>
+        </select>
+    </div>
+    <div>
+        <label class="label font-medium">Matrícula</label>
+        <input type="text" wire:model="matricula" class="input input-bordered w-full">
+    </div>
+    <div>
+        <label class="label font-medium">Año de construcción</label>
+        <input type="number" wire:model="anio_construccion" class="input input-bordered w-full">
+    </div>
+    <div>
+        <label class="label font-medium">Fecha última carena</label>
+        <input type="date" wire:model="fecha_ultima_carena" class="input input-bordered w-full">
+    </div>
+    <div>
+        <label class="label font-medium">Velocidad de servicio (nudos)</label>
+        <input type="number" step="0.1" wire:model="velocidad_servicio" class="input input-bordered w-full">
+    </div>
+    <div>
+        <label class="label font-medium">Dotación mínima</label>
+        <input type="number" wire:model="dotacion_minima" class="input input-bordered w-full">
+    </div>
+</div>
