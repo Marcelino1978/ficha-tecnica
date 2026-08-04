@@ -13,6 +13,13 @@
                 <label class="label font-medium">Volumen total (m³)</label>
                 <input type="number" wire:model="vol_total_transporte" class="input input-bordered w-full">
             </div>
+            <div>
+                    <label class="label font-medium">Configuración estanques</label>
+                    <select wire:model="configuracion_estanques" class="select select-bordered w-full">
+                        <option value="independientes">Bodegas independientes en paralelo</option>
+                        <option value="enterizas">Bodegas enterizas de banda a banda</option>
+                    </select>
+                </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">

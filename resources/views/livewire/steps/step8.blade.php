@@ -5,8 +5,8 @@
             <select wire:model.live="tipo_propulsion" class="select select-bordered w-full">
                 <option value="">Seleccione...</option>
                 <option value="diesel_convencional">Diesel mecánico convencional</option>
-                <option value="diesel_electrico">Diesel eléctrico</option>
-                <option value="hibrido_paralelo">Hibrido paralelo</option>
+                <option value="diesel_electrico">Diesel-eléctrico (Generador diesel y propulsión eléctrica)</option>
+                <option value="hibrido_paralelo">Hibrido paralelo (Motor diesel y electrico a la hélice)</option>
                 <option value="electrico_100">Eléctrico 100%</option>
             </select>
         </div>
@@ -30,6 +30,13 @@
                 <input type="number" wire:model="motores_combustion.{{ $index }}.consumo_ralenti" placeholder="Consumo Lt/Hr" class="input input-bordered">
                 <input type="number" wire:model="motores_combustion.{{ $index }}.nav_rpm" placeholder="Navegación RPM" class="input input-bordered">
                 <input type="number" wire:model="motores_combustion.{{ $index }}.consumo_nav" placeholder="Consumo Lt/Hr" class="input input-bordered">
+                <div>
+                    <label class="label font-medium">Tiene flujómetro</label>
+                    <select wire:model="sensor_flujometro" class="select select-bordered w-full">
+                        <option value="No">No</option>
+                        <option value="Si">Sí</option>
+                    </select>
+                </div>
                 <button type="button" wire:click="removeMotorCombustion({{ $index }})" class="btn btn-error btn-xs col-span-4">Eliminar Motor</button>
             </div>
         @endforeach
@@ -39,10 +46,26 @@
     @if(in_array($tipo_propulsion, ['diesel_electrico', 'hibrido_paralelo', 'electrico_100']))
         <div class="divider">Motores Eléctricos</div>
         @foreach($motores_electricos as $index => $m)
-            <div class="flex gap-2 items-center">
-                <span class="font-bold">Motor Eléctrico N°{{ $index + 1 }}</span>
-                <input type="number" wire:model="motores_electricos.{{ $index }}.potencia_kw" placeholder="Potencia (kW)" class="input input-bordered w-full">
-                <button type="button" wire:click="removeMotorElectrico({{ $index }})" class="btn btn-error btn-sm">X</button>
+            <div class="p-4 bg-base-200 rounded-lg mb-4 space-y-3">
+                <div class="flex justify-between items-center">
+                    <span class="font-semibold text-sm">Motor Eléctrico N°{{ $index + 1 }}</span>
+                    <button type="button" wire:click="removeMotorElectrico({{ $index }})" class="btn btn-error btn-sm">Eliminar</button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="label font-medium">RPM máximas del motor</label>
+                        <input type="number" wire:model="motores_electricos.{{ $index }}.rpm_maximas" placeholder="Ej: 3000" class="input input-bordered w-full">
+                    </div>
+                    <div>
+                        <label class="label font-medium">Potencia máxima (kW)</label>
+                        <input type="number" step="0.1" wire:model="motores_electricos.{{ $index }}.potencia_kw" placeholder="Ej: 250" class="input input-bordered w-full">
+                    </div>
+                    <div>
+                        <label class="label font-medium">Voltaje de operación (V)</label>
+                        <input type="number" wire:model="motores_electricos.{{ $index }}.voltaje_operacion" placeholder="Ej: 690" class="input input-bordered w-full">
+                    </div>
+                </div>
             </div>
         @endforeach
         <button type="button" wire:click="addMotorElectrico" class="btn btn-secondary btn-sm">+ Agregar Motor Eléctrico</button>

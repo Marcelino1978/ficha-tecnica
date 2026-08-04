@@ -9,35 +9,207 @@ use Livewire\Attributes\Layout;
 class FichaWizard extends Component
 {
     use WithFileUploads;
+
     #[Layout('components.layouts.app')]
+
     public $currentStep = 1;
 
-    // AHORA las variables están DENTRO de la clase (después de la llave {)
-    public $nombre_nave, $senal_llamada, $operador_logistico, $email, $telefono;
+    // --- PASO 1: Información Inicial ---
+    public $nombre_nave, $senal_llamada, $razon_social, $rut_armador, $proveedor_posat, $otro_proveedor_posat;
+    public $contactos = [['email' => '', 'telefono' => '+56']];
+    public $rut_error = "";
+
+    public function updatedNombreNave($value)
+    {
+        $this->nombre_nave = strtoupper($value);
+    }
+
+    public function updatedSenalLlamada($value)
+    {
+        $this->senal_llamada = strtoupper($value);
+    }
+
+    public function updatedRazonSocial($value)
+    {
+        $this->razon_social = strtoupper($value);
+    }
+
+    // --- PASO 2 & 3: Info General y Dimensiones ---
     public $tipo_nave, $matricula, $anio_construccion, $fecha_ultima_carena, $velocidad_servicio, $dotacion_minima;
     public $arqueo_bruto, $arqueo_neto, $eslora, $manga, $puntal, $calado_minimo, $calado_maximo, $habitabilidad;
-    // Variables fijas del Paso 4
-    public $carga_maxima, $volumen, $area_superficie, $metros_lineales, $rodados, $pasajeros;
 
-    // Array para las grúas
+    // --- PASO 4: Capacidad de Carga ---
+    public $carga_maxima, $area_superficie, $metros_lineales, $rodados, $pasajeros;
+    public $posee_bodegas = 'No';
+    public $bodegas = [];
     public $gruas = [];
 
+    // Funciones para Grúas
     public function addGrua()
     {
-        $this->gruas[] = ['capacidad' => ''];
+        $this->gruas[] = [
+            'marca' => '',
+            'modelo' => '',
+            'distancia_min' => '',
+            'capacidad_min' => '',
+            'distancia_max' => '',
+            'capacidad_max' => '',
+        ];
     }
 
     public function removeGrua($index)
     {
         unset($this->gruas[$index]);
-        $this->gruas = array_values($this->gruas); // Reindexar para mantener orden
+        $this->gruas = array_values($this->gruas);
     }
 
-    // Variables para el Paso 5 (Agua) y 6 (Ensilaje)
+    // Funciones para Bodegas
+    public function addBodega()
+    {
+        $this->bodegas[] = ['capacidad_m3' => ''];
+    }
+
+    public function removeBodega($index)
+    {
+        unset($this->bodegas[$index]);
+        $this->bodegas = array_values($this->bodegas);
+    }
+
+    // --- LISTAS DINÁMICAS RESTANTES ---
     public $estanques_agua = [];
     public $estanques_ensilaje = [];
+    public $estanques_combustible = [];
+    
+    // --- NUEVAS VARIABLES PARA EL STEP 11 ---
+    public $plantas_energia_principal = [];
+    public $generadores_auxiliares = [];
 
-    // Funciones para Agua
+    // Funciones para Planta de Energía Principal (Diesel-eléctrico)
+    public function addPlantaEnergiaPrincipal()
+    {
+        $this->plantas_energia_principal[] = [
+            'rpm' => '',
+            'consumo_minima' => '',
+            'consumo_maxima_electrica' => ''
+        ];
+    }
+
+    public function removePlantaEnergiaPrincipal($index)
+    {
+        unset($this->plantas_energia_principal[$index]);
+        $this->plantas_energia_principal = array_values($this->plantas_energia_principal);
+    }
+
+    // Funciones para Generadores Auxiliares / Secundarios
+    public function addGeneradorAuxiliar()
+    {
+        $this->generadores_auxiliares[] = [
+            'rpm' => '',
+            'consumo' => ''
+        ];
+    }
+
+    public function removeGeneradorAuxiliar($index)
+    {
+        unset($this->generadores_auxiliares[$index]);
+        $this->generadores_auxiliares = array_values($this->generadores_auxiliares);
+    }
+
+    // Variables para el Paso 5 (Agua distribución)
+    public $posee_agua_distribucion = 'No';
+    public $sensor_telemetria = 'No';
+    public $estanques_distribucion = [];
+
+    public function addEstanqueDistribucion()
+    {
+        $this->estanques_distribucion[] = ['capacidad_litros' => ''];
+    }
+
+    public function removeEstanqueDistribucion($index)
+    {
+        unset($this->estanques_distribucion[$index]);
+        $this->estanques_distribucion = array_values($this->estanques_distribucion);
+    }
+
+    // --- PASO 7: Wellboat ---
+    public $cantidad_wells, $vol_por_estanque, $vol_total_transporte, $capacidad_biomasa;
+    public $sistema_oxigenacion = [];
+    public $sistema_recirculacion = '';
+    public $sistema_tratamiento = [];
+
+    // --- PASO 8: Propulsión ---
+    public $tipo_propulsion, $tipo_fuente_energia;
+    public $motores_combustion = [];
+    public $motores_electricos = [];
+
+    // --- PASOS 9, 10, 12: Energía, Combustible y Fotos ---
+    public $capacidad_bateria_kwh, $telemetria_combustible, $proveedor_telemetria, $stock_seguridad;
+
+    // Variables para el Paso 10 (Combustible distribución)
+    public $posee_combustible_distribucion = 'No';
+    public $sensor_telemetria_combustible = 'No';
+    public $estanques_combustible_distribucion = [];
+
+    public function addEstanqueCombustibleDistribucion()
+    {
+        $this->estanques_combustible_distribucion[] = ['capacidad_litros' => ''];
+    }
+
+    public function removeEstanqueCombustibleDistribucion($index)
+    {
+        unset($this->estanques_combustible_distribucion[$index]);
+        $this->estanques_combustible_distribucion = array_values($this->estanques_combustible_distribucion);
+    }
+
+    public $fotografias = [];
+
+    // --- LÓGICA DE VALIDACIÓN RUT ---
+    public function updatedRutArmador($value)
+    {
+        $this->rut_error = $this->validateRut($value) ? "" : "El RUT ingresado no es válido.";
+    }
+
+    public function validateRut($rut)
+    {
+        $rut = preg_replace('/[^0-9kK]/', '', $rut);
+        if (strlen($rut) < 2) return false;
+        $dv = strtoupper(substr($rut, -1));
+        $rutNumeros = substr($rut, 0, -1);
+        if (!is_numeric($rutNumeros)) return false;
+
+        $suma = 0;
+        $multiplo = 2;
+        for ($i = strlen($rutNumeros) - 1; $i >= 0; $i--) {
+            $suma += $rutNumeros[$i] * $multiplo;
+            $multiplo = ($multiplo == 7) ? 2 : $multiplo + 1;
+        }
+        $resto = $suma % 11;
+        $dvEsperado = 11 - $resto;
+        if ($dvEsperado == 11) $dvEsperado = '0';
+        elseif ($dvEsperado == 10) $dvEsperado = 'K';
+        return (string)$dv === (string)$dvEsperado;
+    }
+
+    // --- DETECTOR DE CAMBIOS EN PROPULSIÓN ---
+    public function updatedTipoPropulsion($value)
+    {
+        if ($value === 'diesel_electrico' && empty($this->plantas_energia_principal)) {
+            $this->addPlantaEnergiaPrincipal();
+        }
+    }
+    // --- FUNCIONES DINÁMICAS GENÉRICAS ---
+    public function addContacto()
+    {
+        $this->contactos[] = ['email' => '', 'telefono' => '+56'];
+    }
+    public function removeContacto($index)
+    {
+        if (count($this->contactos) > 1) {
+            unset($this->contactos[$index]);
+            $this->contactos = array_values($this->contactos);
+        }
+    }
+
     public function addEstanqueAgua()
     {
         $this->estanques_agua[] = ['capacidad' => ''];
@@ -48,7 +220,6 @@ class FichaWizard extends Component
         $this->estanques_agua = array_values($this->estanques_agua);
     }
 
-    // Funciones para Ensilaje
     public function addEstanqueEnsilaje()
     {
         $this->estanques_ensilaje[] = ['capacidad' => ''];
@@ -59,48 +230,6 @@ class FichaWizard extends Component
         $this->estanques_ensilaje = array_values($this->estanques_ensilaje);
     }
 
-    // Variables para el Paso 7
-    public $cantidad_wells, $vol_por_estanque, $vol_total_transporte;
-    public $sistema_oxigenacion = []; // Será un array para los checkboxes
-    public $sistema_recirculacion = '';
-    public $sistema_tratamiento = []; // Será un array para los checkboxes
-    public $capacidad_biomasa;
-
-    public $tipo_propulsion, $tipo_fuente_energia;
-    public $motores_combustion = []; // Para Diésel mecánico o Híbrido
-    public $motores_electricos = []; // Para Diésel eléctrico o Eléctrico 100%
-
-    // Funciones para motores de combustión
-    public function addMotorCombustion()
-    {
-        $this->motores_combustion[] = ['ralenti' => '', 'consumo_ralenti' => '', 'nav_rpm' => '', 'consumo_nav' => ''];
-    }
-    public function removeMotorCombustion($index)
-    {
-        unset($this->motores_combustion[$index]);
-        $this->motores_combustion = array_values($this->motores_combustion);
-    }
-
-    // Funciones para motores eléctricos
-    public function addMotorElectrico()
-    {
-        $this->motores_electricos[] = ['potencia_kw' => ''];
-    }
-    public function removeMotorElectrico($index)
-    {
-        unset($this->motores_electricos[$index]);
-        $this->motores_electricos = array_values($this->motores_electricos);
-    }
-
-    public $capacidad_bateria_kwh;
-
-    // Variables para Paso 10
-    public $estanques_combustible = [];
-    public $telemetria_combustible = ''; // 'si' o 'no'
-    public $proveedor_telemetria = '';
-    public $stock_seguridad = '';
-
-    // Funciones para estanques de combustible
     public function addEstanqueCombustible()
     {
         $this->estanques_combustible[] = ['capacidad' => ''];
@@ -111,32 +240,41 @@ class FichaWizard extends Component
         $this->estanques_combustible = array_values($this->estanques_combustible);
     }
 
-    // Variables para Paso 11
-    public $generadores = [];
-
-    // Funciones para generadores
-    public function addGenerador()
+    public function addMotorCombustion()
     {
-        $this->generadores[] = ['consumo' => ''];
+        $this->motores_combustion[] = ['ralenti' => '', 'consumo_ralenti' => '', 'nav_rpm' => '', 'consumo_nav' => ''];
     }
-    public function removeGenerador($index)
+    public function removeMotorCombustion($index)
     {
-        unset($this->generadores[$index]);
-        $this->generadores = array_values($this->generadores);
+        unset($this->motores_combustion[$index]);
+        $this->motores_combustion = array_values($this->motores_combustion);
     }
 
-    // Variables para el paso 12
-    public $fotografias = []; 
-
-    // Funciones para fotos
-    public function addFotografia() {
-        $this->fotografias[] = null; // Inicializamos vacío
+    public function addMotorElectrico()
+    {
+        $this->motores_electricos[] = [
+            'rpm_maximas' => '',
+            'potencia_kw' => '',
+            'voltaje_operacion' => ''
+        ];
+    }
+    public function removeMotorElectrico($index)
+    {
+        unset($this->motores_electricos[$index]);
+        $this->motores_electricos = array_values($this->motores_electricos);
     }
 
-    public function removeFotografia($index) {
+    public function addFotografia()
+    {
+        $this->fotografias[] = null;
+    }
+    public function removeFotografia($index)
+    {
         unset($this->fotografias[$index]);
         $this->fotografias = array_values($this->fotografias);
     }
+
+    // --- NAVEGACIÓN ---
     public $steps = [
         1 => 'Información Inicial',
         2 => 'Información General',
@@ -154,16 +292,11 @@ class FichaWizard extends Component
 
     public function nextStep()
     {
-        if ($this->currentStep < count($this->steps)) {
-            $this->currentStep++;
-        }
+        if ($this->currentStep < count($this->steps)) $this->currentStep++;
     }
-
     public function prevStep()
     {
-        if ($this->currentStep > 1) {
-            $this->currentStep--;
-        }
+        if ($this->currentStep > 1) $this->currentStep--;
     }
 
     public function render()

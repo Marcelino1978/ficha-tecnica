@@ -4,6 +4,7 @@
         <select wire:model="tipo_nave" class="select select-bordered w-full">
             <option value="">Seleccione una opción</option>
             <option value="barcaza">Barcaza</option>
+            <option value="catamaran">Catamarán</option>
             <option value="lancha_motor">Lancha Motor</option>
             <option value="motonave">Motonave</option>
             <option value="remolcador">Remolcador</option>
