@@ -28,8 +28,8 @@
             </div>
 
             <div class="mt-6 flex justify-between">
-                <button wire:click="prevStep" class="btn {{ $currentStep == 1 ? 'invisible' : '' }}">Atrás</button>
-                <button wire:click="nextStep" class="btn btn-primary">
+                <button type="button" wire:click="prevStep" class="btn {{ $currentStep == 1 ? 'invisible' : '' }}">Atrás</button>
+                <button type="button" wire:click="nextStep" class="btn btn-primary">
                     {{ $currentStep == count($steps) ? 'Guardar' : 'Siguiente' }}
                 </button>
             </div>

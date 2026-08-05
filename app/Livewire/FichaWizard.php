@@ -14,31 +14,106 @@ class FichaWizard extends Component
 
     public $currentStep = 1;
 
-    // --- PASO 1: Información Inicial ---
-    public $nombre_nave, $senal_llamada, $razon_social, $rut_armador, $proveedor_posat, $otro_proveedor_posat;
+    // --- PASO 1: Información Inicial (Nave y Armador) ---
+    public $nombre_nave, $senal_llamada, $razon_social_armador, $rut_armador, $proveedor_posat, $otro_proveedor_posat;
     public $contactos = [['email' => '', 'telefono' => '+56']];
     public $rut_error = "";
 
-    public function updatedNombreNave($value)
+    // --- PASO 2: Operador Logístico ---
+    public $es_mismo_armador = false;
+    public $razon_social_operador, $rut_operador, $email_operador, $telefono_operador;
+    public $rut_operador_error = "";
+    public $contactos_operador = [['email' => '', 'telefono' => '']];
+    public function updatedEsMismoArmador($value)
     {
-        $this->nombre_nave = strtoupper($value);
+        if ($value) {
+            $this->razon_social_operador = $this->razon_social_armador;
+            $this->rut_operador = $this->rut_armador;
+            if (!empty($this->contactos[0])) {
+                $this->email_operador = $this->contactos[0]['email'] ?? '';
+                $this->telefono_operador = $this->contactos[0]['telefono'] ?? '';
+            }
+        } else {
+            $this->razon_social_operador = '';
+            $this->rut_operador = '';
+            $this->email_operador = '';
+            $this->telefono_operador = '';
+        }
     }
 
-    public function updatedSenalLlamada($value)
+    public function addContactoOperador()
     {
-        $this->senal_llamada = strtoupper($value);
+        $this->contactos_operador[] = ['email' => '', 'telefono' => ''];
     }
 
-    public function updatedRazonSocial($value)
+    public function removeContactoOperador($index)
     {
-        $this->razon_social = strtoupper($value);
+        if (count($this->contactos_operador) > 1) {
+            unset($this->contactos_operador[$index]);
+            $this->contactos_operador = array_values($this->contactos_operador);
+        }
     }
 
-    // --- PASO 2 & 3: Info General y Dimensiones ---
+    // --- MÉTODO GLOBAL PARA MAYÚSCULAS SIN LAG ---
+    public function updated($property, $value)
+    {
+        $camposMayusculas = [
+            'nombre_nave',
+            'senal_llamada',
+            'razon_social_armador',
+            'razon_social_operador'
+        ];
+
+        if (in_array($property, $camposMayusculas) && is_string($value)) {
+            $this->{$property} = strtoupper($value);
+
+            // Sincronización automática si aplica
+            if ($property === 'razon_social_armador' && $this->es_mismo_armador) {
+                $this->razon_social_operador = $this->{$property};
+            }
+        }
+    }
+
+    // --- VALIDACIÓN GENERAL DE RUT (Sirve para cualquier RUT del formulario) ---
+    public function checkRut($rut)
+    {
+        if (empty($rut)) return false;
+        return $this->validateRut($rut);
+    }
+
+    // Validación específica para el Armador (llamada desde el blur)
+    public function validarRutCompleto()
+    {
+        if (empty($this->rut_armador)) {
+            $this->rut_error = "";
+            return;
+        }
+
+        $esValido = $this->checkRut($this->rut_armador);
+        $this->rut_error = $esValido ? "" : "El RUT ingresado no es válido.";
+
+        if ($esValido && $this->es_mismo_armador) {
+            $this->rut_operador = $this->rut_armador;
+            $this->rut_operador_error = "";
+        }
+    }
+
+    // Validación específica para el Operador (llamada desde el blur)
+    public function validarRutOperadorCompleto()
+    {
+        if (empty($this->rut_operador)) {
+            $this->rut_operador_error = "";
+            return;
+        }
+
+        $esValido = $this->checkRut($this->rut_operador);
+        $this->rut_operador_error = $esValido ? "" : "El RUT ingresado no es válido.";
+    }
+    // --- PASO 3 & 4: Info General y Dimensiones ---
     public $tipo_nave, $matricula, $anio_construccion, $fecha_ultima_carena, $velocidad_servicio, $dotacion_minima;
     public $arqueo_bruto, $arqueo_neto, $eslora, $manga, $puntal, $calado_minimo, $calado_maximo, $habitabilidad;
 
-    // --- PASO 4: Capacidad de Carga ---
+    // --- PASO 5: Capacidad de Carga ---
     public $carga_maxima, $area_superficie, $metros_lineales, $rodados, $pasajeros;
     public $posee_bodegas = 'No';
     public $bodegas = [];
@@ -79,8 +154,8 @@ class FichaWizard extends Component
     public $estanques_agua = [];
     public $estanques_ensilaje = [];
     public $estanques_combustible = [];
-    
-    // --- NUEVAS VARIABLES PARA EL STEP 11 ---
+
+    // --- NUEVAS VARIABLES PARA EL STEP 12 ---
     public $plantas_energia_principal = [];
     public $generadores_auxiliares = [];
 
@@ -115,7 +190,7 @@ class FichaWizard extends Component
         $this->generadores_auxiliares = array_values($this->generadores_auxiliares);
     }
 
-    // Variables para el Paso 5 (Agua distribución)
+    // Variables para el Paso 6 (Agua distribución)
     public $posee_agua_distribucion = 'No';
     public $sensor_telemetria = 'No';
     public $estanques_distribucion = [];
@@ -131,21 +206,21 @@ class FichaWizard extends Component
         $this->estanques_distribucion = array_values($this->estanques_distribucion);
     }
 
-    // --- PASO 7: Wellboat ---
+    // --- PASO 8: Wellboat ---
     public $cantidad_wells, $vol_por_estanque, $vol_total_transporte, $capacidad_biomasa;
     public $sistema_oxigenacion = [];
     public $sistema_recirculacion = '';
     public $sistema_tratamiento = [];
 
-    // --- PASO 8: Propulsión ---
+    // --- PASO 9: Propulsión ---
     public $tipo_propulsion, $tipo_fuente_energia;
     public $motores_combustion = [];
     public $motores_electricos = [];
 
-    // --- PASOS 9, 10, 12: Energía, Combustible y Fotos ---
+    // --- PASOS 10, 11, 13: Energía, Combustible y Fotos ---
     public $capacidad_bateria_kwh, $telemetria_combustible, $proveedor_telemetria, $stock_seguridad;
 
-    // Variables para el Paso 10 (Combustible distribución)
+    // Variables para el Paso 11 (Combustible distribución)
     public $posee_combustible_distribucion = 'No';
     public $sensor_telemetria_combustible = 'No';
     public $estanques_combustible_distribucion = [];
@@ -164,11 +239,6 @@ class FichaWizard extends Component
     public $fotografias = [];
 
     // --- LÓGICA DE VALIDACIÓN RUT ---
-    public function updatedRutArmador($value)
-    {
-        $this->rut_error = $this->validateRut($value) ? "" : "El RUT ingresado no es válido.";
-    }
-
     public function validateRut($rut)
     {
         $rut = preg_replace('/[^0-9kK]/', '', $rut);
@@ -197,6 +267,7 @@ class FichaWizard extends Component
             $this->addPlantaEnergiaPrincipal();
         }
     }
+
     // --- FUNCIONES DINÁMICAS GENÉRICAS ---
     public function addContacto()
     {
@@ -277,17 +348,18 @@ class FichaWizard extends Component
     // --- NAVEGACIÓN ---
     public $steps = [
         1 => 'Información Inicial',
-        2 => 'Información General',
-        3 => 'Dimensiones',
-        4 => 'Capacidad de Carga',
-        5 => 'Agua',
-        6 => 'Ensilaje',
-        7 => 'Transporte Peces Vivos',
-        8 => 'Propulsión y Energía',
-        9 => 'Almacenamiento Energético',
-        10 => 'Combustible',
-        11 => 'Generadores',
-        12 => 'Fotografía'
+        2 => 'Operador Logístico',
+        3 => 'Información General',
+        4 => 'Dimensiones',
+        5 => 'Capacidad de Carga',
+        6 => 'Agua',
+        7 => 'Ensilaje',
+        8 => 'Transporte Peces Vivos',
+        9 => 'Propulsión y Energía',
+        10 => 'Almacenamiento Energético',
+        11 => 'Combustible',
+        12 => 'Generadores',
+        13 => 'Fotografía'
     ];
 
     public function nextStep()

@@ -1,73 +1,67 @@
-<div class="space-y-6">
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+@if($tipo_nave === 'wellboat')
+    <div class="space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+                <label class="label font-medium">Cantidad de estanques wells</label>
+                <input type="number" wire:model="cantidad_wells" class="input input-bordered w-full">
+            </div>
+            <div>
+                <label class="label font-medium">Volumen por estanque (m³)</label>
+                <input type="number" wire:model="vol_por_estanque" class="input input-bordered w-full">
+            </div>
+            <div>
+                <label class="label font-medium">Volumen total (m³)</label>
+                <input type="number" wire:model="vol_total_transporte" class="input input-bordered w-full">
+            </div>
+            <div>
+                <label class="label font-medium">Configuración estanques</label>
+                <select wire:model="configuracion_estanques" class="select select-bordered w-full">
+                    <option value="independientes">Bodegas independientes en paralelo</option>
+                    <option value="enterizas">Bodegas enterizas de banda a banda</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Tarjetas para Sistemas de Oxigenación y Tratamiento -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+            <!-- Sistema de oxigenación -->
+            <div class="p-4 bg-base-200 rounded-lg space-y-3">
+                <label class="label font-semibold text-sm">Sistema de oxigenación</label>
+                <div class="space-y-2">
+                    <label class="flex items-center gap-2"><input type="checkbox" wire:model="sistema_oxigenacion" value="PSA" class="checkbox"> Planta PSA/VPSA</label>
+                    <label class="flex items-center gap-2"><input type="checkbox" wire:model="sistema_oxigenacion" value="LOX" class="checkbox"> Oxígeno líquido (LOX)</label>
+                    <label class="flex items-center gap-2"><input type="checkbox" wire:model="sistema_oxigenacion" value="Cilindros" class="checkbox"> Cilindros emergencia</label>
+                </div>
+            </div>
+
+            <!-- Sistema de tratamiento de agua -->
+            <div class="p-4 bg-base-200 rounded-lg space-y-3">
+                <label class="label font-semibold text-sm">Sistema de tratamiento de agua</label>
+                <div class="space-y-2">
+                    <label class="flex items-center gap-2"><input type="checkbox" wire:model="sistema_tratamiento" value="UV" class="checkbox"> UV</label>
+                    <label class="flex items-center gap-2"><input type="checkbox" wire:model="sistema_tratamiento" value="Ozono" class="checkbox"> Ozono</label>
+                    <label class="flex items-center gap-2"><input type="checkbox" wire:model="sistema_tratamiento" value="Filtros" class="checkbox"> Filtros</label>
+                </div>
+            </div>
+        </div>
+
         <div>
-            <label class="label font-medium">Sistema de Propulsión</label>
-            <select wire:model.live="tipo_propulsion" class="select select-bordered w-full">
+            <label class="label font-medium">¿Tiene sistema de recirculación de agua?</label>
+            <select wire:model="sistema_recirculacion" class="select select-bordered w-full">
                 <option value="">Seleccione...</option>
-                <option value="diesel_convencional">Diesel mecánico convencional</option>
-                <option value="diesel_electrico">Diesel-eléctrico (Generador diesel y propulsión eléctrica)</option>
-                <option value="hibrido_paralelo">Hibrido paralelo (Motor diesel y electrico a la hélice)</option>
-                <option value="electrico_100">Eléctrico 100%</option>
+                <option value="si">Sí</option>
+                <option value="no">No</option>
             </select>
         </div>
+
         <div>
-            <label class="label font-medium">Tipo de fuente de energía</label>
-            <select wire:model="tipo_fuente_energia" class="select select-bordered w-full">
-                <option value="">Seleccione...</option>
-                <option value="diesel">Diésel</option>
-                <option value="bateria">Batería</option>
-                <option value="diesel_bateria">Diésel + baterías</option>
-            </select>
+            <label class="label font-medium">Capacidad máxima de biomasa (Toneladas)</label>
+            <input type="number" wire:model="capacidad_biomasa" class="input input-bordered w-full">
         </div>
     </div>
-
-    @if(in_array($tipo_propulsion, ['diesel_convencional', 'hibrido_paralelo']))
-        <div class="divider">Motores de Combustión</div>
-        @foreach($motores_combustion as $index => $m)
-            <div class="grid grid-cols-4 gap-2 bg-gray-50 p-4 rounded-lg">
-                <div class="col-span-4 font-bold">Motor N°{{ $index + 1 }}</div>
-                <input type="number" wire:model="motores_combustion.{{ $index }}.ralenti" placeholder="Ralentí RPM" class="input input-bordered">
-                <input type="number" wire:model="motores_combustion.{{ $index }}.consumo_ralenti" placeholder="Consumo Lt/Hr" class="input input-bordered">
-                <input type="number" wire:model="motores_combustion.{{ $index }}.nav_rpm" placeholder="Navegación RPM" class="input input-bordered">
-                <input type="number" wire:model="motores_combustion.{{ $index }}.consumo_nav" placeholder="Consumo Lt/Hr" class="input input-bordered">
-                <div>
-                    <label class="label font-medium">Tiene flujómetro</label>
-                    <select wire:model="sensor_flujometro" class="select select-bordered w-full">
-                        <option value="No">No</option>
-                        <option value="Si">Sí</option>
-                    </select>
-                </div>
-                <button type="button" wire:click="removeMotorCombustion({{ $index }})" class="btn btn-error btn-xs col-span-4">Eliminar Motor</button>
-            </div>
-        @endforeach
-        <button type="button" wire:click="addMotorCombustion" class="btn btn-secondary btn-sm">+ Agregar Motor Combustión</button>
-    @endif
-
-    @if(in_array($tipo_propulsion, ['diesel_electrico', 'hibrido_paralelo', 'electrico_100']))
-        <div class="divider">Motores Eléctricos</div>
-        @foreach($motores_electricos as $index => $m)
-            <div class="p-4 bg-base-200 rounded-lg mb-4 space-y-3">
-                <div class="flex justify-between items-center">
-                    <span class="font-semibold text-sm">Motor Eléctrico N°{{ $index + 1 }}</span>
-                    <button type="button" wire:click="removeMotorElectrico({{ $index }})" class="btn btn-error btn-sm">Eliminar</button>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div>
-                        <label class="label font-medium">RPM máximas del motor</label>
-                        <input type="number" wire:model="motores_electricos.{{ $index }}.rpm_maximas" placeholder="Ej: 3000" class="input input-bordered w-full">
-                    </div>
-                    <div>
-                        <label class="label font-medium">Potencia máxima (kW)</label>
-                        <input type="number" step="0.1" wire:model="motores_electricos.{{ $index }}.potencia_kw" placeholder="Ej: 250" class="input input-bordered w-full">
-                    </div>
-                    <div>
-                        <label class="label font-medium">Voltaje de operación (V)</label>
-                        <input type="number" wire:model="motores_electricos.{{ $index }}.voltaje_operacion" placeholder="Ej: 690" class="input input-bordered w-full">
-                    </div>
-                </div>
-            </div>
-        @endforeach
-        <button type="button" wire:click="addMotorElectrico" class="btn btn-secondary btn-sm">+ Agregar Motor Eléctrico</button>
-    @endif
-</div>
+@else
+    <div class="p-8 border-2 border-dashed border-gray-300 rounded-lg text-center">
+        <p class="text-gray-500">Esta sección solo aplica para naves tipo <b>Wellboat</b>.</p>
+        <p class="text-sm mt-2">Actualmente tu nave está registrada como: <b>{{ $tipo_nave ?: 'No definido' }}</b></p>
+    </div>
+@endif
