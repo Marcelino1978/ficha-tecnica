@@ -6,7 +6,7 @@
                 <span class="cursor-pointer badge badge-sm badge-info font-bold">?</span>
             </div>
         </div>
-        <input type="number" step="0.01" wire:model="arqueo_bruto" class="input input-bordered w-full">
+        <input type="number" step="0.01" wire:model="arqueo_bruto" onwheel="this.blur()" class="input input-bordered w-full">
     </div>
     <div>
             <div class="flex items-center gap-1">
@@ -15,30 +15,30 @@
                     <span class="cursor-pointer badge badge-sm badge-info font-bold">?</span>
                 </div>
             </div>    
-            <input type="text" wire:model="arqueo_neto" class="input input-bordered w-full">
+            <input type="number" step="0.01" wire:model="arqueo_neto" onwheel="this.blur()" class="input input-bordered w-full">
         </div>
     <div>
         <label class="label font-medium">Eslora (m)</label>
-        <input type="number" step="0.01" wire:model="eslora" class="input input-bordered w-full">
+        <input type="number" step="0.01" wire:model="eslora" onwheel="this.blur()" class="input input-bordered w-full">
     </div>
     <div>
         <label class="label font-medium">Manga (m)</label>
-        <input type="number" step="0.01" wire:model="manga" class="input input-bordered w-full">
+        <input type="number" step="0.01" wire:model="manga" onwheel="this.blur()" class="input input-bordered w-full">
     </div>
     <div>
         <label class="label font-medium">Puntal (m)</label>
-        <input type="number" step="0.01" wire:model="puntal" class="input input-bordered w-full">
+        <input type="number" step="0.01" wire:model="puntal" onwheel="this.blur()" class="input input-bordered w-full">
     </div>
     <div>
         <label class="label font-medium">Calado Mínimo (m)</label>
-        <input type="number" step="0.01" wire:model="calado_minimo" class="input input-bordered w-full">
+        <input type="number" step="0.01" wire:model="calado_minimo" onwheel="this.blur()" class="input input-bordered w-full">
     </div>
     <div>
         <label class="label font-medium">Calado Máximo (m)</label>
-        <input type="number" step="0.01" wire:model="calado_maximo" class="input input-bordered w-full">
+        <input type="number" step="0.01" wire:model="calado_maximo" onwheel="this.blur()" class="input input-bordered w-full">
     </div>
     <div>
         <label class="label font-medium">Habitabilidad (m²)</label>
-        <input type="number" step="0.01" wire:model="habitabilidad" class="input input-bordered w-full">
+        <input type="number" step="0.01" wire:model="habitabilidad" onwheel="this.blur()" class="input input-bordered w-full">
     </div>
 </div>

@@ -15,11 +15,18 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // Llamamos a nuestro seeder para crear la empresa y el admin principal
+        $this->call([
+            AdminUserSeeder::class,
+        ]);
 
+        // (Opcional) Si quieres mantener el usuario de prueba de Laravel, 
+        // asegúrate de asignarle una empresa o coméntalo si no lo necesitas.
+        /*
         User::factory()->create([
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
+        */
     }
 }

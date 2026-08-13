@@ -12,7 +12,7 @@
 
                 <div>
                     <label class="label font-medium">Capacidad (litros)</label>
-                    <input type="number" wire:model="estanques_agua.{{ $index }}.capacidad" placeholder="Ej: 5000" class="input input-bordered w-full">
+                    <input type="number" wire:model="estanques_agua.{{ $index }}.capacidad" onwheel="this.blur()" placeholder="Ej: 5000" class="input input-bordered w-full">
                 </div>
             </div>
         @endforeach
@@ -50,7 +50,7 @@
 
                             <div>
                                 <label class="label font-medium">Capacidad (litros)</label>
-                                <input type="number" wire:model="estanques_distribucion.{{ $index }}.capacidad_litros" placeholder="Ej: 10000" class="input input-bordered w-full">
+                                <input type="number" wire:model="estanques_distribucion.{{ $index }}.capacidad_litros" onwheel="this.blur()" placeholder="Ej: 10000" class="input input-bordered w-full">
                             </div>
                         </div>
                     @endforeach

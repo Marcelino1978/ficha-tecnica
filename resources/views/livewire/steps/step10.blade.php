@@ -6,6 +6,6 @@
 
     <div>
         <label class="label font-medium">Capacidad de almacenamiento de la batería (kWh)</label>
-        <input type="number" step="0.1" wire:model="capacidad_bateria_kwh" class="input input-bordered w-full">
+        <input type="number" step="0.1" wire:model="capacidad_bateria_kwh" onwheel="this.blur()" class="input input-bordered w-full">
     </div>
 </div>

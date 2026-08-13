@@ -3,23 +3,23 @@
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
             <label class="label">Carga máxima (ton)</label>
-            <input type="text" wire:model="carga_maxima" class="input input-bordered w-full">
+            <input type="text" wire:model="carga_maxima" onwheel="this.blur()" class="input input-bordered w-full">
         </div>
         <div>
             <label class="label">Área superficie (m²)</label>
-            <input type="text" wire:model="area_superficie" class="input input-bordered w-full">
+            <input type="text" wire:model="area_superficie" onwheel="this.blur()" class="input input-bordered w-full">
         </div>
         <div>
             <label class="label">Metros lineales (m)</label>
-            <input type="text" wire:model="metros_lineales" class="input input-bordered w-full">
+            <input type="text" wire:model="metros_lineales" onwheel="this.blur()" class="input input-bordered w-full">
         </div>
         <div>
             <label class="label">Rodados (Cantidad ramplas)</label>
-            <input type="text" wire:model="rodados" class="input input-bordered w-full">
+            <input type="text" wire:model="rodados" onwheel="this.blur()" class="input input-bordered w-full">
         </div>
         <div>
             <label class="label">Pasajeros</label>
-            <input type="text" wire:model="pasajeros" class="input input-bordered w-full">
+            <input type="text" wire:model="pasajeros" onwheel="this.blur()"  class="input input-bordered w-full">
         </div>
     </div>
 
@@ -42,7 +42,7 @@
 
                         <div>
                             <label class="label font-medium">Capacidad (m³)</label>
-                            <input type="number" wire:model="bodegas.{{ $index }}.capacidad_m3" placeholder="Ej: 150" class="input input-bordered w-full">
+                            <input type="number" wire:model="bodegas.{{ $index }}.capacidad_m3" onwheel="this.blur()" placeholder="Ej: 150" class="input input-bordered w-full">
                         </div>
                     </div>
                 @endforeach
@@ -82,13 +82,13 @@
                                 <span class="cursor-pointer badge badge-sm badge-info font-bold">?</span>
                             </div>
                         </div>
-                        <input type="number" wire:model="gruas.{{ $index }}.distancia_min" placeholder="Ej: 3" class="input input-bordered w-full">
+                        <input type="number" wire:model="gruas.{{ $index }}.distancia_min" onwheel="this.blur()" placeholder="Ej: 3" class="input input-bordered w-full">
                     </div>
 
                     <!-- Capacidad Mínima -->
                     <div>
                         <label class="label font-medium">Capacidad a distancia mín. (ton)</label>
-                        <input type="number" wire:model="gruas.{{ $index }}.capacidad_min" placeholder="Ej: 3" class="input input-bordered w-full">
+                        <input type="number" wire:model="gruas.{{ $index }}.capacidad_min" onwheel="this.blur()"  placeholder="Ej: 3" class="input input-bordered w-full">
                     </div>
 
                     <!-- Distancia Máxima -->
@@ -99,13 +99,13 @@
                                 <span class="cursor-pointer badge badge-sm badge-info font-bold">?</span>
                             </div>
                         </div>
-                        <input type="number" wire:model="gruas.{{ $index }}.distancia_max" placeholder="Ej: 10" class="input input-bordered w-full">
+                        <input type="number" wire:model="gruas.{{ $index }}.distancia_max" onwheel="this.blur()"  placeholder="Ej: 10" class="input input-bordered w-full">
                     </div>
 
                     <!-- Capacidad Máxima -->
                     <div>
                         <label class="label font-medium">Capacidad a distancia máx. (ton)</label>
-                        <input type="number" wire:model="gruas.{{ $index }}.capacidad_max" placeholder="Ej: 1" class="input input-bordered w-full">
+                        <input type="number" wire:model="gruas.{{ $index }}.capacidad_max" onwheel="this.blur()"  placeholder="Ej: 1" class="input input-bordered w-full">
                     </div>
                 </div>
             </div>

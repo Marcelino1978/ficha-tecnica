@@ -15,15 +15,15 @@
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                         <div>
                             <label class="label font-medium">RPM fijas de operación</label>
-                            <input type="number" wire:model="plantas_energia_principal.{{ $index }}.rpm" placeholder="Ej: 1800" class="input input-bordered w-full">
+                            <input type="number" wire:model="plantas_energia_principal.{{ $index }}.rpm" onwheel="this.blur()" placeholder="Ej: 1800" class="input input-bordered w-full">
                         </div>
                         <div>
                             <label class="label font-medium">Consumo a carga mínima (Lt/Hr)</label>
-                            <input type="number" step="0.1" wire:model="plantas_energia_principal.{{ $index }}.consumo_minima" placeholder="Ej: 50" class="input input-bordered w-full">
+                            <input type="number" step="0.1" wire:model="plantas_energia_principal.{{ $index }}.consumo_minima" onwheel="this.blur()" placeholder="Ej: 50" class="input input-bordered w-full">
                         </div>
                         <div>
                             <label class="label font-medium">Consumo a máxima carga eléctrica (Lt/Hr)</label>
-                            <input type="number" step="0.1" wire:model="plantas_energia_principal.{{ $index }}.consumo_maxima_electrica" placeholder="Ej: 150" class="input input-bordered w-full">
+                            <input type="number" step="0.1" wire:model="plantas_energia_principal.{{ $index }}.consumo_maxima_electrica" onwheel="this.blur()" placeholder="Ej: 150" class="input input-bordered w-full">
                         </div>
                     </div>
                 </div>
@@ -47,11 +47,11 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
                             <label class="label font-medium">RPM de operación</label>
-                            <input type="number" wire:model="generadores_auxiliares.{{ $index }}.rpm" placeholder="Ej: 1500" class="input input-bordered w-full">
+                            <input type="number" wire:model="generadores_auxiliares.{{ $index }}.rpm" onwheel="this.blur()" placeholder="Ej: 1500" class="input input-bordered w-full">
                         </div>
                         <div>
                             <label class="label font-medium">Consumo Lt/Hr</label>
-                            <input type="number" step="0.1" wire:model="generadores_auxiliares.{{ $index }}.consumo" placeholder="Ej: 30" class="input input-bordered w-full">
+                            <input type="number" step="0.1" wire:model="generadores_auxiliares.{{ $index }}.consumo" onwheel="this.blur()" placeholder="Ej: 30" class="input input-bordered w-full">
                         </div>
                     </div>
                 </div>

@@ -3,15 +3,15 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
                 <label class="label font-medium">Cantidad de estanques wells</label>
-                <input type="number" wire:model="cantidad_wells" class="input input-bordered w-full">
+                <input type="number" wire:model="cantidad_wells" onwheel="this.blur()" class="input input-bordered w-full">
             </div>
             <div>
                 <label class="label font-medium">Volumen por estanque (m³)</label>
-                <input type="number" wire:model="vol_por_estanque" class="input input-bordered w-full">
+                <input type="number" wire:model="vol_por_estanque" onwheel="this.blur()" class="input input-bordered w-full">
             </div>
             <div>
                 <label class="label font-medium">Volumen total (m³)</label>
-                <input type="number" wire:model="vol_total_transporte" class="input input-bordered w-full">
+                <input type="number" wire:model="vol_total_transporte" onwheel="this.blur()"  class="input input-bordered w-full">
             </div>
             <div>
                 <label class="label font-medium">Configuración estanques</label>
@@ -56,7 +56,7 @@
 
         <div>
             <label class="label font-medium">Capacidad máxima de biomasa (Toneladas)</label>
-            <input type="number" wire:model="capacidad_biomasa" class="input input-bordered w-full">
+            <input type="number" wire:model="capacidad_biomasa" onwheel="this.blur()" class="input input-bordered w-full">
         </div>
     </div>
 @else

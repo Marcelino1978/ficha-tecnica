@@ -35,19 +35,19 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
                             <label class="label font-medium">Ralentí (RPM)</label>
-                            <input type="number" wire:model="motores_combustion.{{ $index }}.ralenti" placeholder="Ej: 600" class="input input-bordered w-full">
+                            <input type="number" wire:model="motores_combustion.{{ $index }}.ralenti" onwheel="this.blur()" placeholder="Ej: 600" class="input input-bordered w-full">
                         </div>
                         <div>
                             <label class="label font-medium">Consumo en ralentí (Lt/Hr)</label>
-                            <input type="number" wire:model="motores_combustion.{{ $index }}.consumo_ralenti" placeholder="Ej: 15" class="input input-bordered w-full">
+                            <input type="number" wire:model="motores_combustion.{{ $index }}.consumo_ralenti" onwheel="this.blur()" placeholder="Ej: 15" class="input input-bordered w-full">
                         </div>
                         <div>
                             <label class="label font-medium">Navegación (RPM)</label>
-                            <input type="number" wire:model="motores_combustion.{{ $index }}.nav_rpm" placeholder="Ej: 1800" class="input input-bordered w-full">
+                            <input type="number" wire:model="motores_combustion.{{ $index }}.nav_rpm" onwheel="this.blur()" placeholder="Ej: 1800" class="input input-bordered w-full">
                         </div>
                         <div>
                             <label class="label font-medium">Consumo en navegación (Lt/Hr)</label>
-                            <input type="number" wire:model="motores_combustion.{{ $index }}.consumo_nav" placeholder="Ej: 120" class="input input-bordered w-full">
+                            <input type="number" wire:model="motores_combustion.{{ $index }}.consumo_nav" onwheel="this.blur()" placeholder="Ej: 120" class="input input-bordered w-full">
                         </div>
                     </div>
 
@@ -79,15 +79,15 @@
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                         <div>
                             <label class="label font-medium">RPM máximas del motor</label>
-                            <input type="number" wire:model="motores_electricos.{{ $index }}.rpm_maximas" placeholder="Ej: 3000" class="input input-bordered w-full">
+                            <input type="number" wire:model="motores_electricos.{{ $index }}.rpm_maximas" onwheel="this.blur()" placeholder="Ej: 3000" class="input input-bordered w-full">
                         </div>
                         <div>
                             <label class="label font-medium">Potencia máxima (kW)</label>
-                            <input type="number" step="0.1" wire:model="motores_electricos.{{ $index }}.potencia_kw" placeholder="Ej: 250" class="input input-bordered w-full">
+                            <input type="number" step="0.1" wire:model="motores_electricos.{{ $index }}.potencia_kw" onwheel="this.blur()" placeholder="Ej: 250" class="input input-bordered w-full">
                         </div>
                         <div>
                             <label class="label font-medium">Voltaje de operación (V)</label>
-                            <input type="number" wire:model="motores_electricos.{{ $index }}.voltaje_operacion" placeholder="Ej: 690" class="input input-bordered w-full">
+                            <input type="number" wire:model="motores_electricos.{{ $index }}.voltaje_operacion" onwheel="this.blur()" placeholder="Ej: 690" class="input input-bordered w-full">
                         </div>
                     </div>
                 </div>

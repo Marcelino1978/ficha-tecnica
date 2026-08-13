@@ -12,7 +12,7 @@
 
                 <div>
                     <label class="label font-medium">Capacidad (Litros)</label>
-                    <input type="number" wire:model="estanques_combustible.{{ $index }}.capacidad" placeholder="Ej: 20000" class="input input-bordered w-full">
+                    <input type="number" wire:model="estanques_combustible.{{ $index }}.capacidad" onwheel="this.blur()" placeholder="Ej: 20000" class="input input-bordered w-full">
                 </div>
             </div>
         @endforeach
@@ -42,7 +42,7 @@
 
         <div>
             <label class="label font-medium">Stock mínimo de seguridad (Litros)</label>
-            <input type="number" wire:model="stock_seguridad" placeholder="Ej: 1500" class="input input-bordered w-full">
+            <input type="number" wire:model="stock_seguridad" onwheel="this.blur()" placeholder="Ej: 1500" class="input input-bordered w-full">
         </div>
     </div>
 
@@ -76,7 +76,7 @@
 
                             <div>
                                 <label class="label font-medium">Capacidad (litros)</label>
-                                <input type="number" wire:model="estanques_combustible_distribucion.{{ $index }}.capacidad_litros" placeholder="Ej: 5000" class="input input-bordered w-full">
+                                <input type="number" wire:model="estanques_combustible_distribucion.{{ $index }}.capacidad_litros" onwheel="this.blur()" placeholder="Ej: 5000" class="input input-bordered w-full">
                             </div>
                         </div>
                     @endforeach

@@ -3,7 +3,7 @@
     @foreach($estanques_ensilaje as $index => $estanque)
         <div class="flex items-center gap-2">
             <span>Estanque N°{{ $index + 1 }}</span>
-            <input type="number" wire:model="estanques_ensilaje.{{ $index }}.capacidad" placeholder="Capacidad (m³)" class="input input-bordered w-full">
+            <input type="number" wire:model="estanques_ensilaje.{{ $index }}.capacidad" onwheel="this.blur()" placeholder="Capacidad (m³)" class="input input-bordered w-full">
             <button type="button" wire:click="removeEstanqueEnsilaje({{ $index }})" class="btn btn-error btn-sm">X</button>
         </div>
     @endforeach

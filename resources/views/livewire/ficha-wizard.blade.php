@@ -29,9 +29,18 @@
 
             <div class="mt-6 flex justify-between">
                 <button type="button" wire:click="prevStep" class="btn {{ $currentStep == 1 ? 'invisible' : '' }}">Atrás</button>
-                <button type="button" wire:click="nextStep" class="btn btn-primary">
-                    {{ $currentStep == count($steps) ? 'Guardar' : 'Siguiente' }}
-                </button>
+
+                <!-- Si estamos en el último paso (13), mostramos el botón de Finalizar que activa el banner -->
+                @if($currentStep == count($steps))
+                    <button type="button" wire:click="pedirConfirmacionFinalizar" class="btn btn-success font-bold">
+                        Finalizar y Guardar Ficha
+                    </button>
+                @else
+                    <!-- Siguiente para los pasos del 1 al 12 -->
+                    <button type="button" wire:click="nextStep" class="btn btn-primary">
+                        Siguiente
+                    </button>
+                @endif
             </div>
         </div>
     </div>

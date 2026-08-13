@@ -6,9 +6,9 @@
 
     <!-- Checkbox de conveniencia -->
     <div>
-        <label class="cursor-pointer flex items-center gap-3 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
+        <label class="cursor-pointer flex items-center gap-3 p-4 bg-gray-50 rounded-lg border border-gray-200">
             <input type="checkbox" wire:model.live="es_mismo_armador" class="checkbox checkbox-primary" />
-            <span class="label-text font-medium text-gray-700 dark:text-gray-300">
+            <span class="label-text font-medium text-gray-700">
                 El operador logístico es el mismo Armador (Propietario)
             </span>
         </label>
@@ -23,7 +23,7 @@
             </label>
             <input type="text" 
                    wire:model="razon_social_operador" 
-                   class="input input-bordered w-full uppercase {{ $es_mismo_armador ? 'bg-gray-100 dark:bg-gray-800 text-gray-500 cursor-not-allowed' : '' }}" 
+                   class="input input-bordered w-full uppercase {{ $es_mismo_armador ? 'bg-gray-100 text-gray-500 cursor-not-allowed' : '' }}" 
                    placeholder="EJ: TRANSPORTES MARÍTIMOS S.A."
                    {{ $es_mismo_armador ? 'disabled' : '' }} />
             @error('razon_social_operador') <span class="text-error text-xs mt-1 block font-bold">{{ $message }}</span> @enderror
@@ -50,7 +50,7 @@
                    x-on:input="$el.value = formatRut($el.value); $dispatch('input', $el.value)"
                    placeholder="12345678-9" 
                    maxlength="12"
-                   class="input input-bordered w-full uppercase {{ !empty($rut_operador_error) ? 'input-error' : '' }} {{ $es_mismo_armador ? 'bg-gray-100 dark:bg-gray-800 text-gray-500 cursor-not-allowed' : '' }}" 
+                   class="input input-bordered w-full uppercase {{ !empty($rut_operador_error) ? 'input-error' : '' }} {{ $es_mismo_armador ? 'bg-gray-100 text-gray-500 cursor-not-allowed' : '' }}" 
                    {{ $es_mismo_armador ? 'disabled' : '' }} />
             
             @if(!empty($rut_operador_error))
@@ -79,7 +79,7 @@
                     <input type="email" 
                            wire:model="contactos_operador.{{ $index }}.email" 
                            placeholder="correo@ejemplo.com" 
-                           class="input input-bordered w-full {{ $es_mismo_armador ? 'bg-gray-100 dark:bg-gray-800 text-gray-500 cursor-not-allowed' : '' }}"
+                           class="input input-bordered w-full {{ $es_mismo_armador ? 'bg-gray-100 text-gray-500 cursor-not-allowed' : '' }}"
                            {{ $es_mismo_armador ? 'disabled' : '' }}>
                 </div>
                 <div>
@@ -87,7 +87,7 @@
                     <input type="text" 
                            wire:model="contactos_operador.{{ $index }}.telefono" 
                            placeholder="+56..." 
-                           class="input input-bordered w-full {{ $es_mismo_armador ? 'bg-gray-100 dark:bg-gray-800 text-gray-500 cursor-not-allowed' : '' }}"
+                           class="input input-bordered w-full {{ $es_mismo_armador ? 'bg-gray-100 text-gray-500 cursor-not-allowed' : '' }}"
                            {{ $es_mismo_armador ? 'disabled' : '' }}>
                 </div>
             </div>
